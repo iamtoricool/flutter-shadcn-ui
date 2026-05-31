@@ -22,6 +22,11 @@ import 'package:shadcn_ui/src/theme/components/default_keyboard_toolbar.dart';
 import 'package:shadcn_ui/src/theme/components/dialog.dart';
 import 'package:shadcn_ui/src/theme/components/input.dart';
 import 'package:shadcn_ui/src/theme/components/input_otp.dart';
+import 'package:shadcn_ui/src/theme/components/map/controls.dart';
+import 'package:shadcn_ui/src/theme/components/map/map.dart';
+import 'package:shadcn_ui/src/theme/components/map/marker.dart';
+import 'package:shadcn_ui/src/theme/components/map/popup.dart';
+import 'package:shadcn_ui/src/theme/components/map/route.dart';
 import 'package:shadcn_ui/src/theme/components/menubar.dart';
 import 'package:shadcn_ui/src/theme/components/option.dart';
 import 'package:shadcn_ui/src/theme/components/popover.dart';
@@ -1109,5 +1114,69 @@ class ShadDefaultThemeVariant extends ShadThemeVariant {
       showNextButton: true,
       showPreviousButton: true,
     );
+  }
+
+  @override
+  ShadMapTheme mapTheme() {
+    return ShadMapTheme(
+      backgroundColor: colorScheme.background,
+      lightStyleUrl:
+          'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+      darkStyleUrl:
+          'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      radius: radius,
+      border: ShadBorder.all(color: colorScheme.border, width: 1),
+    );
+  }
+
+  @override
+  ShadMapMarkerTheme mapMarkerTheme() {
+    return const ShadMapMarkerTheme();
+  }
+
+  @override
+  ShadMapPopupTheme mapPopupTheme() {
+    return ShadMapPopupTheme(
+      backgroundColor: colorScheme.popover,
+      radius: radius,
+      border: ShadBorder.all(color: colorScheme.border, width: 1),
+      shadows: ShadShadows.md,
+      padding: const EdgeInsets.all(12),
+      arrowSize: const Size(16, 8),
+      arrowColor: colorScheme.popover,
+      maxWidth: 300,
+      minWidth: 100,
+    );
+  }
+
+  @override
+  ShadMapRouteTheme mapRouteTheme() {
+    return ShadMapRouteTheme(
+      lineColor: colorScheme.primary.toHex(),
+      lineWidth: 4,
+      lineOpacity: 1,
+      lineJoin: 'round',
+    );
+  }
+
+  @override
+  ShadMapControlsTheme mapControlsTheme() {
+    return ShadMapControlsTheme(
+      backgroundColor: colorScheme.background,
+      foregroundColor: colorScheme.foreground,
+      iconSize: 18,
+      borderRadius: radius,
+      spacing: 4,
+      runSpacing: 8,
+      padding: const EdgeInsets.all(8),
+    );
+  }
+}
+
+/// Extension on [Color] to convert to hex string.
+extension ColorHex on Color {
+  /// Converts the color to a hex string (e.g., '#ff0000').
+  String toHex() {
+    return '#${toARGB32().toRadixString(16).substring(2)}';
   }
 }

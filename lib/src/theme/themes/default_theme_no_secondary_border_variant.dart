@@ -22,6 +22,11 @@ import 'package:shadcn_ui/src/theme/components/default_keyboard_toolbar.dart';
 import 'package:shadcn_ui/src/theme/components/dialog.dart';
 import 'package:shadcn_ui/src/theme/components/input.dart';
 import 'package:shadcn_ui/src/theme/components/input_otp.dart';
+import 'package:shadcn_ui/src/theme/components/map/controls.dart';
+import 'package:shadcn_ui/src/theme/components/map/map.dart';
+import 'package:shadcn_ui/src/theme/components/map/marker.dart';
+import 'package:shadcn_ui/src/theme/components/map/popup.dart';
+import 'package:shadcn_ui/src/theme/components/map/route.dart';
 import 'package:shadcn_ui/src/theme/components/menubar.dart';
 import 'package:shadcn_ui/src/theme/components/option.dart';
 import 'package:shadcn_ui/src/theme/components/popover.dart';
@@ -1134,4 +1139,19 @@ class ShadDefaultThemeNoSecondaryBorderVariant extends ShadThemeVariant {
       showPreviousButton: true,
     );
   }
+
+  @override
+  ShadMapTheme mapTheme() => const ShadMapTheme();
+
+  @override
+  ShadMapMarkerTheme mapMarkerTheme() => const ShadMapMarkerTheme();
+
+  @override
+  ShadMapPopupTheme mapPopupTheme() => const ShadMapPopupTheme();
+
+  @override
+  ShadMapRouteTheme mapRouteTheme() => const ShadMapRouteTheme();
+
+  @override
+  ShadMapControlsTheme mapControlsTheme() => const ShadMapControlsTheme();
 }

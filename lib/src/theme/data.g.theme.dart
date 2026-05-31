@@ -202,6 +202,27 @@ mixin _$ShadThemeData {
         b.defaultKeyboardToolbarTheme,
         t,
       )!,
+      mapTheme: ShadMapTheme.lerp(a.mapTheme, b.mapTheme, t)!,
+      mapMarkerTheme: ShadMapMarkerTheme.lerp(
+        a.mapMarkerTheme,
+        b.mapMarkerTheme,
+        t,
+      )!,
+      mapPopupTheme: ShadMapPopupTheme.lerp(
+        a.mapPopupTheme,
+        b.mapPopupTheme,
+        t,
+      )!,
+      mapRouteTheme: ShadMapRouteTheme.lerp(
+        a.mapRouteTheme,
+        b.mapRouteTheme,
+        t,
+      )!,
+      mapControlsTheme: ShadMapControlsTheme.lerp(
+        a.mapControlsTheme,
+        b.mapControlsTheme,
+        t,
+      )!,
     );
   }
 
@@ -260,6 +281,11 @@ mixin _$ShadThemeData {
     ShadSonnerTheme? sonnerTheme,
     ShadTextareaTheme? textareaTheme,
     ShadDefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
+    ShadMapTheme? mapTheme,
+    ShadMapMarkerTheme? mapMarkerTheme,
+    ShadMapPopupTheme? mapPopupTheme,
+    ShadMapRouteTheme? mapRouteTheme,
+    ShadMapControlsTheme? mapControlsTheme,
   }) {
     final _this = (this as ShadThemeData);
 
@@ -324,6 +350,11 @@ mixin _$ShadThemeData {
       textareaTheme: textareaTheme ?? _this.textareaTheme,
       defaultKeyboardToolbarTheme:
           defaultKeyboardToolbarTheme ?? _this.defaultKeyboardToolbarTheme,
+      mapTheme: mapTheme ?? _this.mapTheme,
+      mapMarkerTheme: mapMarkerTheme ?? _this.mapMarkerTheme,
+      mapPopupTheme: mapPopupTheme ?? _this.mapPopupTheme,
+      mapRouteTheme: mapRouteTheme ?? _this.mapRouteTheme,
+      mapControlsTheme: mapControlsTheme ?? _this.mapControlsTheme,
     );
   }
 
@@ -413,6 +444,11 @@ mixin _$ShadThemeData {
       defaultKeyboardToolbarTheme: _this.defaultKeyboardToolbarTheme.merge(
         other.defaultKeyboardToolbarTheme,
       ),
+      mapTheme: _this.mapTheme.merge(other.mapTheme),
+      mapMarkerTheme: _this.mapMarkerTheme.merge(other.mapMarkerTheme),
+      mapPopupTheme: _this.mapPopupTheme.merge(other.mapPopupTheme),
+      mapRouteTheme: _this.mapRouteTheme.merge(other.mapRouteTheme),
+      mapControlsTheme: _this.mapControlsTheme.merge(other.mapControlsTheme),
     );
   }
 
@@ -482,7 +518,13 @@ mixin _$ShadThemeData {
         _other.separatorTheme == _this.separatorTheme &&
         _other.sonnerTheme == _this.sonnerTheme &&
         _other.textareaTheme == _this.textareaTheme &&
-        _other.defaultKeyboardToolbarTheme == _this.defaultKeyboardToolbarTheme;
+        _other.defaultKeyboardToolbarTheme ==
+            _this.defaultKeyboardToolbarTheme &&
+        _other.mapTheme == _this.mapTheme &&
+        _other.mapMarkerTheme == _this.mapMarkerTheme &&
+        _other.mapPopupTheme == _this.mapPopupTheme &&
+        _other.mapRouteTheme == _this.mapRouteTheme &&
+        _other.mapControlsTheme == _this.mapControlsTheme;
   }
 
   @override
@@ -545,6 +587,11 @@ mixin _$ShadThemeData {
       _this.sonnerTheme,
       _this.textareaTheme,
       _this.defaultKeyboardToolbarTheme,
+      _this.mapTheme,
+      _this.mapMarkerTheme,
+      _this.mapPopupTheme,
+      _this.mapRouteTheme,
+      _this.mapControlsTheme,
     ]);
   }
 }

@@ -18,6 +18,11 @@ import 'package:shadcn_ui/src/theme/components/default_keyboard_toolbar.dart';
 import 'package:shadcn_ui/src/theme/components/dialog.dart';
 import 'package:shadcn_ui/src/theme/components/input.dart';
 import 'package:shadcn_ui/src/theme/components/input_otp.dart';
+import 'package:shadcn_ui/src/theme/components/map/controls.dart';
+import 'package:shadcn_ui/src/theme/components/map/map.dart';
+import 'package:shadcn_ui/src/theme/components/map/marker.dart';
+import 'package:shadcn_ui/src/theme/components/map/popup.dart';
+import 'package:shadcn_ui/src/theme/components/map/route.dart';
 import 'package:shadcn_ui/src/theme/components/menubar.dart';
 import 'package:shadcn_ui/src/theme/components/option.dart';
 import 'package:shadcn_ui/src/theme/components/popover.dart';
@@ -109,6 +114,11 @@ class ShadThemeData extends ShadBaseTheme with _$ShadThemeData {
     ShadSonnerTheme? sonnerTheme,
     ShadTextareaTheme? textareaTheme,
     ShadDefaultKeyboardToolbarTheme? defaultKeyboardToolbarTheme,
+    ShadMapTheme? mapTheme,
+    ShadMapMarkerTheme? mapMarkerTheme,
+    ShadMapPopupTheme? mapPopupTheme,
+    ShadMapRouteTheme? mapRouteTheme,
+    ShadMapControlsTheme? mapControlsTheme,
   }) {
     final effectiveRadius =
         radius ?? const BorderRadius.all(Radius.circular(6));
@@ -240,6 +250,13 @@ class ShadThemeData extends ShadBaseTheme with _$ShadThemeData {
       defaultKeyboardToolbarTheme: effectiveVariant
           .defaultKeyboardToolbarTheme()
           .merge(defaultKeyboardToolbarTheme),
+      mapTheme: effectiveVariant.mapTheme().merge(mapTheme),
+      mapMarkerTheme: effectiveVariant.mapMarkerTheme().merge(mapMarkerTheme),
+      mapPopupTheme: effectiveVariant.mapPopupTheme().merge(mapPopupTheme),
+      mapRouteTheme: effectiveVariant.mapRouteTheme().merge(mapRouteTheme),
+      mapControlsTheme: effectiveVariant.mapControlsTheme().merge(
+        mapControlsTheme,
+      ),
     );
   }
 
@@ -298,6 +315,11 @@ class ShadThemeData extends ShadBaseTheme with _$ShadThemeData {
     required super.sonnerTheme,
     required super.textareaTheme,
     required super.defaultKeyboardToolbarTheme,
+    required super.mapTheme,
+    required super.mapMarkerTheme,
+    required super.mapPopupTheme,
+    required super.mapRouteTheme,
+    required super.mapControlsTheme,
   });
 
   static ShadThemeData? lerp(

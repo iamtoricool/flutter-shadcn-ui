@@ -20,6 +20,7 @@ dependencies:
   get: ^4.6.6
   boxy: ^2.2.1
   disco: ^1.0.3+1
+  maplibre: ^0.3.4+1
 
 dev_dependencies:
   flutter_test:
